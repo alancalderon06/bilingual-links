@@ -2,10 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Bilingual Links connects multilingual and ESL UC Davis undergraduates with bilingual peer tutors.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23FFBF00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22%23022851%22 text-anchor=%22middle%22%3EBL%3C/text%3E%3C/svg%3E">
 <title>Bilingual Links</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#022851">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bilingual Links">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold)}
+header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold);padding-top:env(safe-area-inset-top)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
 .mark{width:42px;height:42px;border-radius:10px;background:var(--gold);color:var(--blue);display:grid;place-items:center;flex:none}
@@ -107,7 +114,7 @@ legend{font-weight:700;padding:0 6px}
 .muted{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--blue);color:#fff;border-bottom:3px solid var(--gold);padding:12px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:32px 0 calc(44px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
@@ -388,6 +395,7 @@ document.getElementById('reset').addEventListener('click', () => {
 });
 window.addEventListener('hashchange', route);
 route();
+if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 }
 </script>
 </body>
