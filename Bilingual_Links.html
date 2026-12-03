@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bilingual Links connects multilingual and ESL UC Davis undergraduates with bilingual peer tutors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23FFBF00%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22%23022851%22 text-anchor=%22middle%22%3EBL%3C/text%3E%3C/svg%3E">
+<title>Bilingual Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, official, trustworthy — a university service desk, not a startup.
+   IDEA: the AATC front counter — a directory board of subjects, then a request slip, then a sign-up sheet.
+   PICTURE: the working subject grid itself, Aggie Blue band with gold rule above it.
+   COLOUR and TYPE: Aggie Blue #022851 dominant, white ground, Aggie Gold #FFBF00 accent; Source Sans 3.
+   LAYOUT: blue header + nav band, one content column up to 1180px, cards in a responsive grid, forms in one calm column. */
+:root{color-scheme:light dark;
+--blue:#022851;--gold:#FFBF00;
+--bg:light-dark(#ffffff,#0b1626);--panel:light-dark(#f6f8fb,#11203a);--card:light-dark(#ffffff,#13243f);
+--ink:light-dark(#0f1b2d,#e8eef7);--muted:light-dark(#526078,#a9b7cc);--line:light-dark(#d6dde8,#263a5a);
+--accent:light-dark(#022851,#ffcf40);--soft:light-dark(#e8eef7,#1a2f50);
+--ok:light-dark(#0a6b3d,#5fd39a);--okbg:light-dark(#e6f4ec,#0f3324);--wait:light-dark(#7a5300,#ffcf40);--waitbg:light-dark(#fff6dc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--gold);color:var(--blue);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:22px;line-height:1.1;font-weight:800}
+.brand small{display:block;color:#c9d6ea;font-size:14px}
+.stats{color:#c9d6ea;font-size:14px}
+.stats strong{color:#fff}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:12px}
+nav a{flex:none;color:#dfe8f5;text-decoration:none;padding:14px 20px;border-radius:8px 8px 0 0;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px}
+nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,.card:focus-visible,.course:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main.wrap{padding-top:64px;padding-bottom:104px}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.08;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font-size:22px;line-height:1.2;margin:0 0 20px}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 44px;font-size:18px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px}
+.card{display:flex;flex-direction:column;gap:16px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 28px 24px;box-shadow:0 1px 2px rgba(2,40,81,.05);cursor:pointer;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:var(--accent);box-shadow:0 14px 32px rgba(2,40,81,.14);transform:translateY(-3px)}
+.ico{width:56px;height:56px;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.card h3{margin:4px 0 0;font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.6;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.meta span:last-child{color:var(--accent);font-weight:600}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--muted);margin-bottom:28px}
+.crumbs a{text-decoration:none;font-weight:600}
+.head{display:flex;gap:22px;align-items:flex-start;margin-bottom:48px}
+.head .ico{width:68px;height:68px;flex:none}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
+.course{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;min-height:68px;cursor:pointer;color:var(--ink);font-weight:700;font-size:18px;text-align:left}
+.course:hover{border-color:var(--accent);background:var(--soft)}
+.course small{font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+.course small.has{color:var(--ok)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,36px)}
+.empty{display:flex;gap:16px;align-items:flex-start;background:var(--waitbg);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:24px;line-height:1.6}
+.empty p{margin:0}
+.tutors{display:grid;gap:16px}
+.tutor{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.tutor b{display:block;font-size:17px}
+.tutor span{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:#04386f}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--blue)}
+.btn.gold:hover{background:#ffcc33}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px;align-items:start}
+form{display:grid;gap:26px}
+label,.lbl{display:block;font-weight:700;margin-bottom:8px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:14px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:var(--blue)}
+.err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+:root[data-theme=dark] .err{color:#ff8a80}
+.invalid .err{display:block}.invalid input,.invalid select{border-color:#b3261e}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card);cursor:pointer;min-height:44px}
+.checks input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--blue)}
+.checks label:has(input:checked){border-color:var(--blue);background:var(--soft)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:18px 20px 22px;margin:0;background:var(--card)}
+legend{font-weight:700;padding:0 6px}
+.grp{margin-top:18px}.grp:first-of-type{margin-top:4px}
+.grp h4{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:700}
+.confirm{border-radius:14px;padding:24px 26px;border:1px solid var(--line);margin-bottom:32px;line-height:1.6}
+.confirm.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.confirm.wait{background:var(--waitbg);border-left:5px solid var(--gold)}
+.confirm h3{margin:0 0 10px;font-size:19px;display:flex;gap:8px;align-items:center}
+.confirm p{margin:0}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wait{background:var(--waitbg);color:var(--wait)}
+.list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:4px}
+.list .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.list .sub{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--blue);color:#fff;border-bottom:3px solid var(--gold);padding:12px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 56px;padding:0;list-style:none}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.steps b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--blue);display:grid;place-items:center;font-weight:800}
+.steps strong{display:block}.steps span{color:var(--muted);font-size:15px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:24px}.sec h2{margin:0}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:40px}}
+@media(max-width:600px){nav a{padding:12px 14px;font-size:15px}.head{gap:16px;margin-bottom:32px}.head .ico{width:52px;height:52px}main.wrap{padding-top:40px;padding-bottom:72px}.grid{gap:18px}.card{padding:24px 22px 20px}.lede{margin-bottom:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#subjects" aria-label="Bilingual Links home">
+      <span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+      <span><b>Bilingual Links</b><small>UC Davis multilingual peer tutoring</small></span>
+    </a>
+    <div class="stats" id="stats"></div>
+  </div>
+  <nav class="wrap" aria-label="Main">
+    <a href="#subjects" data-v="subjects">Subjects Directory</a>
+    <a href="#request" data-v="request">Student Request Form</a>
+    <a href="#tutors" data-v="tutors">Tutor Opt-In</a>
+  </nav>
+</header>
+
+<main class="wrap" id="view" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <span>Bilingual Links prototype for AATC review. Data lives only in this browser tab and clears on reload.</span>
+    <button class="btn ghost" id="reset" type="button">Reset demo</button>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const I = {
+  bio:'<path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',
+  chem:'<path d="M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.07-10.13A2 2 0 0 1 14 9.53V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+  econ:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  math:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/><path d="M16 14v4"/>',
+  phys:'<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>',
+  stat:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  write:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'
+};
+const svg = (k, s=24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+const SUBJECTS = [
+  {id:'biology', name:'Biology', icon:'bio', desc:'Core support for the BIS and BIO series, focusing on demystifying complex biological terminology for multilingual students.', courses:['BIS 101','BIS 102','BIS 103','BIS 104','BIS 105','BIO 1','BIS 2B']},
+  {id:'chemistry', name:'Chemistry', icon:'chem', desc:'Language-focused assistance for General and Organic Chemistry (CHE series), bridging the gap between formulas and word problems.', courses:['CHE 2','CHE 8','CHE 118','CHE 2B']},
+  {id:'economics', name:'Economics', icon:'econ', desc:'Academic support for ECN and ARE courses, helping students master economic logic and theory regardless of their primary language.', courses:['ECN 1A','ECN 1B','ECN 100A','ECN 100B','ECN 101','ARE 100A','ARE 100B','ARE 106','ARE 155']},
+  {id:'math', name:'Math', icon:'math', desc:'Calculus and precalculus support (MAT series) designed to help students translate mathematical concepts into academic success.', courses:['MAT 12','MAT 17','MAT 19','MAT 21','Workload']},
+  {id:'physics', name:'Physics', icon:'phys', desc:'Mechanics and electromagnetism support (PHY series) focused on clarifying the linguistic nuances of complex physics problems.', courses:['PHY 7','PHY 9']},
+  {id:'statistics', name:'Statistics', icon:'stat', desc:'Practical help with STA series courses and R-Studio, ensuring data analysis skills are not limited by language barriers.', courses:['STA 13','STA 100','R-Studio']},
+  {id:'writing', name:'Writing', icon:'write', desc:'Specialized feedback for essays, personal statements, and scholarship applications tailored for the UC Davis multilingual community.', courses:['Essays','Scholarships','Personal Statements']}
+];
+const LANGS = ['Spanish','Mandarin','Cantonese','Vietnamese','Tagalog','Hindi','Korean','Japanese','Arabic'];
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const key = (sid, c) => sid + '|' + c;
+const subjOf = sid => SUBJECTS.find(s => s.id === sid);
+const courseFromKey = k => { const [sid, c] = k.split('|'); return {subject: subjOf(sid), course: c}; };
+const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const norm = s => s.trim().toLowerCase();
+const EMAIL = /^[^\s@]+@ucdavis\.edu$/i;
+
+let tutors = [], requests = [], prefill = null, lastConfirm = null, nextId = 1;
+const view = document.getElementById('view');
+
+const tutorsFor = k => tutors.filter(t => t.courses.includes(k));
+const findMatch = r => tutorsFor(r.key).find(t => t.langs.some(l => norm(l) === norm(r.lang)));
+const time = d => d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 4200);
+}
+function stats(){
+  const m = requests.filter(r => r.tutor).length;
+  document.getElementById('stats').innerHTML = `<strong>${tutors.length}</strong> tutor${tutors.length===1?'':'s'} opted in · <strong>${requests.length}</strong> request${requests.length===1?'':'s'} · <strong>${m}</strong> matched`;
+}
+
+/* ---------- View A: Subjects ---------- */
+function renderSubjects(){
+  view.innerHTML = `
+    <h1>Find bilingual peer support by subject</h1>
+    <p class="lede">Choose a subject to see its UC Davis courses, then open a course to view bilingual peer tutors or request one in your preferred language.</p>
+    <ol class="steps">
+      <li><b>1</b><div><strong>Pick your course</strong><span>Browse seven subjects and their UC Davis courses.</span></div></li>
+      <li><b>2</b><div><strong>Request in your language</strong><span>Tell us the topic and the language you think in.</span></div></li>
+      <li><b>3</b><div><strong>Get matched</strong><span>You’re linked as soon as a bilingual tutor opts in.</span></div></li>
+    </ol>
+    <div class="sec"><h2>Subjects</h2><span class="muted">7 subjects</span></div>
+    <div class="grid">${SUBJECTS.map(s => {
+      const n = new Set(s.courses.flatMap(c => tutorsFor(key(s.id,c)).map(t => t.id))).size;
+      return `<button class="card" data-go="#subject-${s.id}">
+        <span class="ico">${svg(s.icon,26)}</span>
+        <h3>${s.name}</h3><p>${s.desc}</p>
+        <span class="meta"><span>${s.courses.length} course${s.courses.length===1?'':'s'}${n?` · ${n} tutor${n===1?'':'s'}`:''}</span><span>View courses →</span></span>
+      </button>`;}).join('')}</div>`;
+}
+function renderSubject(s){
+  view.innerHTML = `
+    <div class="crumbs"><a href="#subjects">Subjects</a><span>/</span><span>${s.name}</span></div>
+    <div class="head"><span class="ico">${svg(s.icon,28)}</span><div><h1>${s.name}</h1><p class="lede" style="margin:0">${s.desc}</p></div></div>
+    <h2>Courses</h2>
+    <div class="courses">${s.courses.map(c => {
+      const n = tutorsFor(key(s.id,c)).length;
+      return `<button class="course" data-go="#course-${s.id}-${slug(c)}"><span>${esc(c)}</span><small class="${n?'has':''}">${n?`${n} tutor${n===1?'':'s'}`:'Onboarding'}</small></button>`;}).join('')}</div>`;
+}
+function renderCourse(s, c){
+  const k = key(s.id, c), list = tutorsFor(k);
+  view.innerHTML = `
+    <div class="crumbs"><a href="#subjects">Subjects</a><span>/</span><a href="#subject-${s.id}">${s.name}</a><span>/</span><span>${esc(c)}</span></div>
+    <div class="head"><span class="ico">${svg(s.icon,28)}</span><div><h1>${esc(c)}</h1><p class="lede" style="margin:0">${s.name} · bilingual peer tutors for this course</p></div></div>
+    <div class="split">
+      <section class="panel" aria-labelledby="avail">
+        <h2 id="avail">Available bilingual tutors</h2>
+        ${list.length ? `<div class="tutors">${list.map(t => `<div class="tutor"><div><b>${esc(t.name)}</b><span>${esc(t.email)}</span></div><div class="chips">${t.langs.map(l=>`<span class="chip">${esc(l)}</span>`).join('')}</div></div>`).join('')}</div>`
+        : `<div class="empty"><span style="color:var(--wait)">${svg('users')}</span><p><strong>Tutors are currently onboarding for this course.</strong><br><span class="muted">Submit a Student Request below to get matched first.</span></p></div>`}
+      </section>
+      <aside class="panel">
+        <h2>Need help with ${esc(c)}?</h2>
+        <p class="muted" style="margin:0 0 16px">We’ll pre-fill the request form with this course and match you automatically when a tutor who speaks your language opts in.</p>
+        <button class="btn gold" style="width:100%" data-prefill="${esc(k)}">Request a Tutor for ${esc(c)}</button>
+      </aside>
+    </div>`;
+}
+
+/* ---------- View B: Student Request ---------- */
+const courseOptions = sel => SUBJECTS.map(s => `<optgroup label="${s.name}">${s.courses.map(c => { const k = key(s.id,c); return `<option value="${esc(k)}"${k===sel?' selected':''}>${esc(c)}</option>`; }).join('')}</optgroup>`).join('');
+
+function statusPill(r){ return r.tutor ? `<span class="pill ok">Matched</span>` : `<span class="pill wait">Waiting</span>`; }
+function confirmCard(r){
+  if(!r) return '';
+  const {subject, course} = courseFromKey(r.key);
+  if(r.tutor) return `<div class="confirm ok" role="status"><h3>${svg('check',20)} You’re matched, ${esc(r.name.split(' ')[0])}!</h3>
+    <p><strong>${esc(r.tutor.name)}</strong> (${esc(r.tutor.email)}) tutors ${esc(course)} in <strong>${esc(r.lang)}</strong> and has been linked to your request. Expect an email at ${esc(r.email)}.</p></div>`;
+  const other = tutorsFor(r.key).length;
+  return `<div class="confirm wait" role="status"><h3>${svg('clock',20)} Request received — you’re first in line</h3>
+    <p>No tutor for ${esc(subject.name)} · ${esc(course)} in <strong>${esc(r.lang)}</strong> has opted in yet${other?` (${other} tutor${other===1?' speaks':'s speak'} other languages for this course)`:''}. We’ll match you automatically the moment one does.</p></div>`;
+}
+function recentList(){
+  if(!requests.length) return `<p class="muted" style="margin:0">No requests yet this session. Submitted requests appear here with their live match status.</p>`;
+  return `<ul class="list">${requests.slice().reverse().map(r => { const {subject, course} = courseFromKey(r.key);
+    return `<li><div class="row"><strong>${esc(r.name)}</strong>${statusPill(r)}</div>
+      <div class="sub">${esc(subject.name)} · ${esc(course)} · ${esc(r.lang)} · ${time(r.at)}</div>
+      ${r.topic?`<div class="sub">“${esc(r.topic)}”</div>`:''}
+      <div class="sub">${r.tutor?`Tutor: ${esc(r.tutor.name)}`:'Awaiting a tutor opt-in'}</div></li>`; }).join('')}</ul>`;
+}
+function renderRequest(){
+  const sel = prefill; prefill = null;
+  const sc = sel ? courseFromKey(sel) : null;
+  view.innerHTML = `
+    <h1>Student Request Form</h1>
+    <p class="lede">Tell us the course and the language you’d like support in. If a bilingual tutor for that course has opted in, you’re matched instantly.</p>
+    <div class="split">
+      <section>
+        <div id="confirm">${confirmCard(lastConfirm)}</div>
+        <form id="reqForm" class="panel" novalidate>
+          ${sc?`<p class="chip" style="justify-self:start;margin:0">Pre-filled: ${esc(sc.subject.name)} · ${esc(sc.course)}</p>`:''}
+          <div><label for="r-name">Full Name</label><input id="r-name" name="name" autocomplete="name" required><div class="err">Please enter your full name.</div></div>
+          <div><label for="r-email">UC Davis Email</label><input id="r-email" name="email" type="email" placeholder="yourname@ucdavis.edu" autocomplete="email" required><div class="err">Use your @ucdavis.edu address.</div></div>
+          <div><label for="r-course">Subject &amp; Course Needing Help</label><select id="r-course" name="course" required><option value="">Select a course…</option>${courseOptions(sel)}</select><div class="err">Please choose a course.</div></div>
+          <div><label for="r-lang">Preferred Language</label><select id="r-lang" name="lang" required><option value="">Select a language…</option>${LANGS.map(l=>`<option>${l}</option>`).join('')}<option value="__other">Other</option></select>
+            <input id="r-lang-other" name="langOther" placeholder="Type your preferred language" style="margin-top:8px;display:none" aria-label="Other preferred language"><div class="err">Please choose or type a language.</div></div>
+          <div><label for="r-topic">Specific Topic or Assignment <span class="hint">e.g. “GDP word problems” or “R-Studio regression syntax”</span></label><textarea id="r-topic" name="topic"></textarea></div>
+          <div><button class="btn gold" type="submit">Submit request</button></div>
+        </form>
+      </section>
+      <aside class="panel" aria-labelledby="recent"><h2 id="recent">Recent Requests</h2><div id="recentList">${recentList()}</div></aside>
+    </div>`;
+  const f = document.getElementById('reqForm'), lang = f.lang, other = f.langOther;
+  lang.addEventListener('change', () => { other.style.display = lang.value === '__other' ? 'block' : 'none'; if(lang.value==='__other') other.focus(); });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const L = lang.value === '__other' ? other.value.trim() : lang.value;
+    const checks = [[f.name, f.name.value.trim().length > 1],[f.email, EMAIL.test(f.email.value.trim())],[f.course, !!f.course.value],[lang, !!L]];
+    let first = null;
+    checks.forEach(([el, ok]) => { el.parentElement.classList.toggle('invalid', !ok); if(!ok && !first) first = el; });
+    if(first){ first.focus(); return; }
+    const r = {id: nextId++, name: f.name.value.trim(), email: f.email.value.trim(), key: f.course.value, lang: L, topic: f.topic.value.trim(), at: new Date(), tutor: null};
+    r.tutor = findMatch(r) || null;
+    requests.push(r); lastConfirm = r;
+    f.reset(); other.style.display = 'none';
+    document.getElementById('confirm').innerHTML = confirmCard(r);
+    document.getElementById('recentList').innerHTML = recentList();
+    document.getElementById('confirm').scrollIntoView({behavior:'smooth', block:'start'});
+    stats();
+  });
+}
+
+/* ---------- View C: Tutor Opt-In ---------- */
+function renderTutors(){
+  view.innerHTML = `
+    <h1>Tutor Opt-In</h1>
+    <p class="lede">For AATC staff and peer tutors. Register voluntarily with the languages you speak and the courses you support — you’ll appear in the course directory right away and be auto-matched with waiting students.</p>
+    <div class="split">
+      <form id="tutForm" class="panel" novalidate>
+        <div><label for="t-name">Name</label><input id="t-name" name="name" autocomplete="name" required><div class="err">Please enter your name.</div></div>
+        <div><label for="t-email">UCD Email</label><input id="t-email" name="email" type="email" placeholder="yourname@ucdavis.edu" autocomplete="email" required><div class="err">Use your @ucdavis.edu address.</div></div>
+        <fieldset><legend>Languages Spoken</legend>
+          <div class="checks">${LANGS.map(l=>`<label><input type="checkbox" name="lang" value="${l}">${l}</label>`).join('')}</div>
+          <label for="t-other" style="margin-top:12px">Other languages <span class="hint">Comma-separated, e.g. Punjabi, Farsi</span></label><input id="t-other" name="other">
+          <div class="err">Select or type at least one language.</div></fieldset>
+        <fieldset><legend>Courses</legend>
+          ${SUBJECTS.map(s=>`<div class="grp"><h4>${s.name}</h4><div class="checks">${s.courses.map(c=>`<label><input type="checkbox" name="course" value="${esc(key(s.id,c))}">${esc(c)}</label>`).join('')}</div></div>`).join('')}
+          <div class="err">Select at least one course.</div></fieldset>
+        <div><button class="btn" type="submit">Opt in as a tutor</button></div>
+      </form>
+      <aside class="panel" aria-labelledby="roster"><h2 id="roster">Opted-in tutors</h2><div id="roster-list">${rosterList()}</div></aside>
+    </div>`;
+  const f = document.getElementById('tutForm');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const langs = [...f.querySelectorAll('input[name=lang]:checked')].map(i=>i.value)
+      .concat(f.other.value.split(',').map(s=>s.trim()).filter(Boolean));
+    const uniq = [...new Map(langs.map(l=>[norm(l),l])).values()];
+    const courses = [...f.querySelectorAll('input[name=course]:checked')].map(i=>i.value);
+    const sets = f.querySelectorAll('fieldset');
+    const checks = [[f.name.parentElement, f.name.value.trim().length>1],[f.email.parentElement, EMAIL.test(f.email.value.trim())],[sets[0], uniq.length>0],[sets[1], courses.length>0]];
+    let bad = null;
+    checks.forEach(([el, ok]) => { el.classList.toggle('invalid', !ok); if(!ok && !bad) bad = el; });
+    if(bad){ bad.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    const t = {id: nextId++, name: f.name.value.trim(), email: f.email.value.trim(), langs: uniq, courses};
+    tutors.push(t);
+    let n = 0;
+    requests.forEach(r => { if(!r.tutor && courses.includes(r.key) && uniq.some(l => norm(l) === norm(r.lang))){ r.tutor = t; n++; } });
+    f.reset();
+    document.getElementById('roster-list').innerHTML = rosterList();
+    stats();
+    toast(n ? `${t.name} opted in and was auto-matched with ${n} waiting student${n===1?'':'s'}.` : `${t.name} opted in and now appears in ${courses.length} course${courses.length===1?'':'s'}.`);
+  });
+}
+function rosterList(){
+  if(!tutors.length) return `<p class="muted" style="margin:0">No tutors have opted in yet. Every course currently shows the onboarding message until someone registers here.</p>`;
+  return `<ul class="list">${tutors.slice().reverse().map(t => { const m = requests.filter(r=>r.tutor===t).length;
+    return `<li><div class="row"><strong>${esc(t.name)}</strong>${m?`<span class="pill ok">${m} matched</span>`:''}</div>
+      <div class="sub">${esc(t.email)}</div>
+      <div class="chips" style="margin-top:6px">${t.langs.map(l=>`<span class="chip">${esc(l)}</span>`).join('')}</div>
+      <div class="sub" style="margin-top:6px">${t.courses.map(k=>esc(courseFromKey(k).course)).join(', ')}</div></li>`; }).join('')}</ul>`;
+}
+
+/* ---------- Routing ---------- */
+function route(){
+  const h = location.hash.slice(1) || 'subjects';
+  let v = 'subjects';
+  if(h === 'request'){ v = 'request'; renderRequest(); }
+  else if(h === 'tutors'){ v = 'tutors'; renderTutors(); }
+  else if(h.startsWith('subject-') && subjOf(h.slice(8))){ renderSubject(subjOf(h.slice(8))); }
+  else if(h.startsWith('course-')){
+    let done = false;
+    for(const s of SUBJECTS){ for(const c of s.courses){ if(h === `course-${s.id}-${slug(c)}`){ renderCourse(s, c); done = true; } } }
+    if(!done) renderSubjects();
+  }
+  else renderSubjects();
+  document.querySelectorAll('nav a').forEach(a => { if(a.dataset.v === v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  stats();
+}
+view.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if(go){ location.hash = go.dataset.go; window.scrollTo({top:0}); return; }
+  const pf = e.target.closest('[data-prefill]');
+  if(pf){ prefill = pf.dataset.prefill; lastConfirm = null; if(location.hash === '#request') route(); else location.hash = '#request'; window.scrollTo({top:0}); }
+});
+document.getElementById('reset').addEventListener('click', () => {
+  tutors = []; requests = []; lastConfirm = null; prefill = null;
+  if(location.hash === '#subjects' || !location.hash) route(); else location.hash = '#subjects';
+  toast('Demo reset to a clean slate.');
+});
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
